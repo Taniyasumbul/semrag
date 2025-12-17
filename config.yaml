@@ -1,0 +1,48 @@
+# Configuration file for AmbedkarGPT
+
+# Model Settings
+models:
+  embedding_model: "all-MiniLM-L6-v2"  # Sentence transformer model
+  spacy_model: "en_core_web_sm"        # spaCy NER model
+  llm_model: "llama3:8b"                # Ollama LLM model
+  
+# Chunking Parameters
+chunking:
+  threshold: 0.5          # Cosine distance threshold (τ)
+  buffer_size: 5          # Adjacent sentences to merge (b)
+  max_tokens: 1024        # Maximum tokens per chunk (T_max)
+  overlap_tokens: 128     # Overlap between sub-chunks
+  
+# Knowledge Graph Settings
+graph:
+  community_algorithm: "louvain"  # louvain or leiden
+  min_entity_frequency: 2         # Minimum entity occurrences
+  edge_weight_threshold: 1        # Minimum edge weight
+  
+# Retrieval Settings
+retrieval:
+  local_search:
+    tau_e: 0.7           # Entity similarity threshold
+    tau_d: 0.6           # Chunk similarity threshold
+    top_k: 5             # Number of results to return
+    
+  global_search:
+    top_k: 3             # Number of communities to retrieve
+    
+# LLM Generation Settings
+generation:
+  temperature: 0.7
+  max_tokens: 500
+  context_window: 4096
+  
+# Data Paths
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  graphs: "data/processed/graphs/"
+  embeddings: "data/processed/embeddings/"
+  
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/ambedkargpt.log"
